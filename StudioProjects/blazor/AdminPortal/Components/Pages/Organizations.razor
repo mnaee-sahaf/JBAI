@@ -1,0 +1,61 @@
+@page "/organizations"
+
+<h3>Organizations</h3>
+
+<div>
+
+    <div></div>
+    <div></div>
+    <div></div>
+    <button>Search</button>
+
+</div>
+
+<hr/>
+
+@if (!HasSearched) 
+{
+     <p><strong>Please, use any search conditions to see result</strong></p>
+
+}
+
+else if (isLoading) 
+{
+     <p>Loading...</p>
+}
+
+else if (!Results.Any()) 
+{
+     <p>No Organization Found</p>
+}
+else 
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Members</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var org in Results)
+            {
+                <tr>
+                    <td>@org.Id</td>
+                    <td>@org.Name</td>
+                    <td>@org.MemberCount</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+
+
+
+
+
+
+}
